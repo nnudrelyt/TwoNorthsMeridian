@@ -1,0 +1,40 @@
+---
+/**
+ * Every page on the site, home included, comes from WordPress: any page
+ * published in wp-admin is live at its URL with no code change (the one
+ * deliberate difference from the Plumbing Dept setup, which needs a route
+ * file per page). Rendered on demand and cached (ISR); WordPress refreshes
+ * a page's cached copy when it's saved (wp-mu-plugins/tnm-live-updates.php).
+ */
+export const prerender = false;
+import Base from '../layouts/Base.astro';
+import PageBlocks from '../components/PageBlocks.astro';
+import { getPageByUri, getSiteSettings } from '../lib/data';
+
+const uri = '/' + (Astro.params.slug ? `${Astro.params.slug.replace(/\/+$/, '')}/` : '');
+const isHome = uri === '/';
+const [site, page] = await Promise.all([getSiteSettings(), getPageByUri(uri)]);
+if (!page) Astro.response.status = 404;
+
+const plainBrand = site.brandName.replace(/[™®]/g, '').trim();
+const title = !page ? `Page not found | ${plainBrand}`
+  : isHome ? site.metaTitle
+  : `${page.title} | ${site.brandName}`;
+---
+<Base site={site} title={title} description={page?.metaDescription} isHome={isHome}>
+  {page ? (
+    <PageBlocks blocks={page.blocks} site={site} isHome={isHome} fromFallback={page.fromFallback} />
+  ) : (
+    <section class="section">
+      <div class="wrap">
+        <div class="split">
+          <h2>Page not found</h2>
+          <div class="prose">
+            <p class="lead">This page doesn’t exist or has moved.</p>
+            <p><a href="/">Go to the home page</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+</Base>

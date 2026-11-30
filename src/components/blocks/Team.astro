@@ -1,0 +1,51 @@
+---
+import type { TeamBlock } from '../../lib/types';
+interface Props { block: TeamBlock }
+const { block } = Astro.props;
+
+/** Bio WYSIWYG → paragraphs tagged .bio (phone "See more" + spacing rely on it). */
+const bioHtml = (html: string) => html.replace(/<p(\s[^>]*)?>/g, (_m, attrs = '') =>
+  /class=/.test(attrs) ? `<p${attrs.replace(/class="/, 'class="bio ')}>` : `<p class="bio"${attrs}>`);
+---
+<section class="section" id={block.anchorId || undefined}>
+  <div class="wrap">
+    <div class="split">
+      <h2>{block.heading}</h2>
+      <div class="team">
+        {block.partners.length > 0 && (
+          <div class="team-lead">
+            {block.partners.map((p) => (
+              <article class="person">
+                <div class="person-head">
+                  {p.portrait && <div class="portrait"><img src={p.portrait.src} alt="" width={p.portrait.width ?? 320} height={p.portrait.height ?? 320} loading="lazy" decoding="async"></div>}
+                  <div>
+                    <h3>{p.name}</h3>
+                    {p.role && <p class="role">{p.role}</p>}
+                    {p.focus && <p class="focus">{p.focus}</p>}
+                  </div>
+                </div>
+                <Fragment set:html={bioHtml(p.bio)} />
+              </article>
+            ))}
+          </div>
+        )}
+
+        {block.advisors.length > 0 && (
+          <div class="team-advisors">
+            {block.advisors.map((p) => (
+              <article class="person">
+                <div class="person-head">
+                  <div>
+                    <h3>{p.name}</h3>
+                    {p.role && <p class="role">{p.role}</p>}
+                  </div>
+                </div>
+                <Fragment set:html={bioHtml(p.bio)} />
+              </article>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

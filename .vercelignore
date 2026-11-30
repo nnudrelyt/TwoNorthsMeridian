@@ -1,0 +1,19 @@
+# Local-only environment files — Vercel reads env vars from its dashboard,
+# never from a committed file. Without this, the local WP_GRAPHQL_URL leaks
+# into the production build and the build crashes trying to fetch localhost.
+.env
+.env.local
+.env.production
+.env.*.local
+
+# Local WP install — not relevant to Vercel.
+.wp-now/
+
+# Build output handled by Vercel.
+.vercel/
+dist/
+.astro/
+
+# OS / editor cruft.
+.DS_Store
+node_modules/

@@ -1,0 +1,27 @@
+{
+  "name": "two-norths-meridian",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Two Norths Meridian — Astro front end with headless WordPress (ACF blocks).",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "typecheck": "astro check",
+    "build:seed": "node scripts/build-seed-php.mjs"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@astrojs/vercel": "^8.2.7",
+    "@vercel/blob": "^2.9.0",
+    "astro": "^5.14.1",
+    "graphql": "^16.14.0",
+    "graphql-request": "^7.4.0",
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4"
+  }
+}

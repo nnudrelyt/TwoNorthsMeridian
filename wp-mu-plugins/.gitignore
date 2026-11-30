@@ -1,0 +1,4 @@
+# Real secrets live here per server. Copy from _secrets.example.php. Never committed.
+_secrets.php
+_revalidate-secret.php
+tnm-seed.php

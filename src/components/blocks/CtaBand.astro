@@ -1,0 +1,22 @@
+---
+/** General-purpose block for new pages: a short pitch with one button. */
+import Arrow from '../Arrow.astro';
+import type { CtaBandBlock } from '../../lib/types';
+import { bgClass } from '../../lib/backgrounds';
+import { navHref, isExternal } from '../../lib/links';
+interface Props { block: CtaBandBlock; isHome: boolean }
+const { block, isHome } = Astro.props;
+---
+<section class:list={['section', 'cta-band', bgClass(block.background)]} id={block.anchorId || undefined}>
+  <div class="wrap">
+    <div class="split">
+      <h2>{block.heading}</h2>
+      <div>
+        {block.body && <p class="lead">{block.body}</p>}
+        {block.cta && (
+          <a class="btn btn-go" href={navHref(block.cta.href, isHome)} {...(isExternal(block.cta.href) ? { target: '_blank', rel: 'noopener' } : {})}>{block.cta.label}<Arrow /></a>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

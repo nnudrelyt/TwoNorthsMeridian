@@ -1,0 +1,26 @@
+---
+import type { ProcessStepsBlock } from '../../lib/types';
+interface Props { block: ProcessStepsBlock }
+const { block } = Astro.props;
+---
+<section class="section work" id={block.anchorId || undefined}>
+  <div class="wrap">
+    <div class="split">
+      <h2>{block.heading}</h2>
+      <div class="prose">
+        {block.lead && <p class="lead">{block.lead}</p>}
+        {block.intro && <p>{block.intro}</p>}
+      </div>
+    </div>
+    {block.steps.length > 0 && (
+      <ol class="steps">
+        {block.steps.map((s) => (
+          <li class="step">
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+          </li>
+        ))}
+      </ol>
+    )}
+  </div>
+</section>

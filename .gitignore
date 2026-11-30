@@ -1,0 +1,34 @@
+# build output
+dist/
+.vercel/
+.astro/
+
+# deps
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# env
+.env
+.env.production
+.env.local
+.env.*.local
+
+# editor / OS
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# tmp
+*.log
+.vercel
+
+# Revalidate token for the live-site-updates mu-plugin (upload to Cloudways by SFTP)
+wp-mu-plugins/_revalidate-secret.php
+wp-mu-plugins/_secrets.php
+wp-mu-plugins/tnm-seed.php

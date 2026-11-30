@@ -1,0 +1,31 @@
+---
+import Compass from '../Compass.astro';
+import Arrow from '../Arrow.astro';
+import TradeMark from '../TradeMark.astro';
+import type { HeroCompassBlock } from '../../lib/types';
+import { navHref } from '../../lib/links';
+
+interface Props { block: HeroCompassBlock; isHome: boolean }
+const { block, isHome } = Astro.props;
+// The question keeps the editor's line breaks ("plan,⏎and when should they steer?").
+const questionLines = block.question.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+---
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>{block.title} <span class="h1-sub"><TradeMark text={block.subtitle} /></span></h1>
+      {block.taglineLines.length > 0 && (
+        <p class="tagline">{block.taglineLines.map((line, i) => <>{i > 0 && ' '}<span>{line}</span></>)}</p>
+      )}
+      {questionLines.length > 0 && (
+        <p class="question">{questionLines.map((line, i) => <>{i > 0 && <><br /> </>}{line}</>)}</p>
+      )}
+      {block.nameLines.map((line) => <p class="name-line">{line}</p>)}
+      {block.cta && <a class="btn btn-go" href={navHref(block.cta.href, isHome)}>{block.cta.label}<Arrow /></a>}
+    </div>
+
+    <div class="dial-wrap">
+      <Compass />
+    </div>
+  </div>
+</section>

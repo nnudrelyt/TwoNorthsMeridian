@@ -1,0 +1,25 @@
+---
+import Arrow from './Arrow.astro';
+import TradeMark from './TradeMark.astro';
+import type { SiteSettings } from '../lib/types';
+import { navHref } from '../lib/links';
+
+interface Props { site: SiteSettings; isHome: boolean }
+const { site, isHome } = Astro.props;
+const plainBrand = site.brandName.replace(/[™®]/g, '');
+---
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href={isHome ? '#top' : '/'} aria-label={`${plainBrand}, ${site.brandSub}`}>
+      <svg aria-hidden="true"><use href="#mark"/></svg>
+      <span><span class="brand-name"><TradeMark text={site.brandName} as="sup" /></span><span class="brand-sub">{site.brandSub}</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      {site.nav.map((item) =>
+        item.isButton
+          ? <a href={navHref(item.href, isHome)} class="nav-contact btn btn-go">{item.label}<Arrow /></a>
+          : <a href={navHref(item.href, isHome)}>{item.label}</a>
+      )}
+    </nav>
+  </div>
+</header>

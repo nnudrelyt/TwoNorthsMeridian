@@ -1,0 +1,13 @@
+---
+/**
+ * Renders text with a trailing ™ (or ®) set small and raised, the way the
+ * brand name is typeset. Editors just type "Meridian™" in WordPress.
+ * `as` picks the wrapper for the mark: <sup> (header) or <span class="tm">.
+ */
+interface Props { text: string; as?: 'sup' | 'span' }
+const { text, as = 'span' } = Astro.props;
+const m = text.match(/^(.*?)([™®])\s*$/s);
+const base = m ? m[1] : text;
+const mark = m ? m[2] : '';
+---
+{base}{mark && (as === 'sup' ? <sup>{mark}</sup> : <span class="tm">{mark}</span>)}

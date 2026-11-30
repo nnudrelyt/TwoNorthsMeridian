@@ -1,0 +1,17 @@
+---
+/** General-purpose block for new pages: a heading beside formatted text. */
+import type { RichTextBlock } from '../../lib/types';
+import { bgClass } from '../../lib/backgrounds';
+interface Props { block: RichTextBlock }
+const { block } = Astro.props;
+---
+<section class:list={['section', 'rich-text', bgClass(block.background)]} id={block.anchorId || undefined}>
+  <div class="wrap">
+    <div class="split">
+      <h2>{block.heading}</h2>
+      <div class="prose">
+        <Fragment set:html={block.body} />
+      </div>
+    </div>
+  </div>
+</section>

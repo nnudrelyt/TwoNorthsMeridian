@@ -1,0 +1,96 @@
+---
+/**
+ * The hero compass: map north (fixed) vs. compass north (the needle that
+ * swings in and settles 14° away). Pure decoration driven by code, not
+ * editable in WordPress. Ticks are drawn here at build time (2° fine,
+ * 10° mid, 30° major; none at 0° where map north sits). The needle's
+ * scroll sway lives in src/scripts/site.ts.
+ */
+const ticks: { a: number; len: number; cls: string }[] = [];
+for (let a = 2; a < 360; a += 2) {
+  const major = a % 30 === 0;
+  const mid = a % 10 === 0;
+  ticks.push({ a, len: major ? 18 : mid ? 11 : 6, cls: 'tick' + (major ? ' major' : mid ? '' : ' fine') });
+}
+---
+<svg class="dial" viewBox="0 -56 480 536" role="img" aria-label="A compass with two norths: a fixed line for the north on the map, and a needle for the north the compass finds, which swings and settles 14 degrees away from it.">
+  <defs>
+    <!-- rings fade out before the hero's top and bottom edges instead of being cut off -->
+    <linearGradient id="ring-fade-grad" gradientUnits="userSpaceOnUse" x1="0" y1="-150" x2="0" y2="540">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".17" stop-color="#fff" stop-opacity="1"/>
+      <stop offset=".76" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="ring-fade" maskUnits="userSpaceOnUse" x="-300" y="-300" width="1080" height="1080">
+      <rect x="-300" y="-300" width="1080" height="1080" fill="url(#ring-fade-grad)"/>
+    </mask>
+    <!-- wide screens: fade only at the top (under the header); ring bottoms show in full -->
+    <linearGradient id="ring-fade-top-grad" gradientUnits="userSpaceOnUse" x1="0" y1="-150" x2="0" y2="-33">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="ring-fade-top" maskUnits="userSpaceOnUse" x="-300" y="-300" width="1080" height="1080">
+      <rect x="-300" y="-300" width="1080" height="1080" fill="url(#ring-fade-top-grad)"/>
+    </mask>
+    <filter id="dial-shadow" x="-40%" y="-40%" width="180%" height="190%">
+      <feDropShadow class="shadow-fx" dx="0" dy="16" stdDeviation="22"/>
+    </filter>
+  </defs>
+  <g class="rings">
+    <circle cx="240" cy="240" r="276" style="--i:0"/>
+    <circle cx="240" cy="240" r="356" style="--i:1"/>
+    <circle cx="240" cy="240" r="456" style="--i:2"/>
+  </g>
+  <g class="dial-body">
+  <circle class="bezel" cx="240" cy="240" r="212"/>
+  <circle class="face" cx="240" cy="240" r="200" filter="url(#dial-shadow)"/>
+  <g id="ticks">{ticks.map((t) => <line x1="240" x2="240" y1="42" y2={42 + t.len} transform={`rotate(${t.a} 240 240)`} class={t.cls} />)}</g>
+  <g aria-hidden="true">
+    <text class="num" x="322" y="98">30</text>
+    <text class="num" x="382" y="158">60</text>
+    <text class="num" x="382" y="322">120</text>
+    <text class="num" x="322" y="382">150</text>
+    <text class="num" x="158" y="382">210</text>
+    <text class="num" x="98" y="322">240</text>
+    <text class="num" x="98" y="158">300</text>
+    <text class="num" x="158" y="98">330</text>
+  </g>
+  <text class="dir" x="404" y="241">E</text>
+  <text class="dir" x="240" y="405">S</text>
+  <text class="dir" x="76" y="241">W</text>
+  <circle class="inner" cx="240" cy="240" r="146"/>
+
+  <!-- true north: fixed -->
+  <line class="true-line" x1="240" y1="240" x2="240" y2="24"/>
+  <line class="true-dots" x1="240" y1="-8" x2="240" y2="21"/>
+  <path class="true-cap" d="M240 34 L246 22 L234 22Z"/>
+  <path class="true-cap" d="M240 -27 L246 -15 L240 -11 L234 -15Z"/>
+  <text class="lab-main lab-true" x="240" y="-65">Map north</text>
+  <text class="lab-sub lab-true" x="240" y="-44" style="text-anchor:middle">the plan</text>
+
+  <!-- declination -->
+  <g class="reveal">
+    <path class="gap-wedge" d="M240 240 L240 94 A146 146 0 0 1 275.32 98.34Z"/>
+    <path class="gap-arc" d="M240 94 A146 146 0 0 1 275.32 98.34"/>
+    <text class="gap-deg" x="255.4" y="114.9">14°</text>
+  </g>
+
+  <!-- magnetic needle -->
+  <g class="needle">
+    <g class="wobble">
+      <path class="needle-s" d="M240 424 L249 240 L231 240Z"/>
+      <path class="needle-n" d="M240 56 L240 240 L231 240Z"/>
+      <path class="needle-n2" d="M240 56 L249 240 L240 240Z"/>
+    </g>
+  </g>
+  <g class="reveal lab-mag-g">
+    <text class="lab-main lab-mag" x="291.5" y="4">Compass north</text>
+    <text class="lab-sub" x="291.5" y="25">the heading</text>
+  </g>
+
+  <circle class="hub" cx="240" cy="240" r="12"/>
+  <circle class="hub-pin" cx="240" cy="240" r="5"/>
+  <circle class="hub-dot" cx="240" cy="240" r="1.8"/>
+  </g>
+</svg>

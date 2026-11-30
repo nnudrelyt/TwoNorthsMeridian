@@ -1,0 +1,16 @@
+---
+import type { StatementBlock } from '../../lib/types';
+interface Props { block: StatementBlock }
+const { block } = Astro.props;
+---
+<section class="section why" id={block.anchorId || undefined}>
+  <div class="wrap">
+    <div class="split">
+      <h2>{block.heading}</h2>
+      <div>
+        {block.lead && <p class="lead">{block.lead}</p>}
+        {block.paragraphs.map((p) => <p class:list={['after', { hl: p.highlight }]}>{p.text}</p>)}
+      </div>
+    </div>
+  </div>
+</section>

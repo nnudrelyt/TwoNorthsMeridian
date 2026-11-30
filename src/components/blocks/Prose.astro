@@ -1,0 +1,33 @@
+---
+import type { ProseBlock } from '../../lib/types';
+interface Props { block: ProseBlock }
+const { block } = Astro.props;
+---
+<section class="section" id={block.anchorId || undefined}>
+  <div class="wrap">
+    <div class="split">
+      <h2>{block.heading}</h2>
+      <div class="prose">
+        {block.lead && <p class="lead">{block.lead}</p>}
+        {block.belief && <p class="belief">{block.belief}</p>}
+        <Fragment set:html={block.body} />
+      </div>
+    </div>
+
+    {(block.frameworkHeading || block.strengths.length > 0) && (
+      <div class="framework">
+        {block.frameworkHeading && <p class="framework-head">{block.frameworkHeading}</p>}
+        {block.strengths.length > 0 && (
+          <ul class="strengths">
+            {block.strengths.map((s) => (
+              <li>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    )}
+  </div>
+</section>

@@ -1,0 +1,33 @@
+# After every production deploy, load each page once so the (empty) page
+# cache is filled while WordPress is healthy, instead of making the first
+# visitor to each page wait for a render. Each successful render also
+# refreshes that page's safety copy (see src/middleware.ts, docs/isr.md).
+# Sequential with a pause so the CMS server isn't flooded.
+name: Warm page cache after deploy
+
+on: deployment_status
+
+jobs:
+  warm:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    env:
+      # Set the repository variable SITE_URL when the domain moves to twonorthsmeridian.com.
+      SITE_URL: ${{ vars.SITE_URL || 'https://two-norths-meridian.vercel.app' }}
+    timeout-minutes: 15
+    steps:
+      - name: Load every page in the sitemap
+        run: |
+          sleep 20  # let the new deployment take over the domain
+          urls=$(curl -fsS "$SITE_URL/sitemap-0.xml" | grep -oE '<loc>[^<]+' | sed 's/<loc>//')
+          total=0; fallback=0; failed=0
+          for u in $urls; do
+            total=$((total+1))
+            hdrs=$(curl -s -o /dev/null -D - -m 60 "$u")
+            code=$(echo "$hdrs" | head -1 | awk '{print $2}')
+            if [ "$code" != "200" ]; then failed=$((failed+1)); echo "::warning::$code $u";
+            elif echo "$hdrs" | grep -qi '^x-served-from: snapshot'; then fallback=$((fallback+1)); echo "::warning::served safety copy (WordPress unreachable?) $u"; fi
+            sleep 2
+          done
+          echo "Warmed $total pages: $failed failed, $fallback served from safety copy."
+          [ "$failed" -eq 0 ]

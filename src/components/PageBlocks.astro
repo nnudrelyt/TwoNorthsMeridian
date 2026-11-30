@@ -1,0 +1,43 @@
+---
+/**
+ * Page block dispatcher: renders a page's stack of ACF flexible-content
+ * blocks (already normalized by src/lib/data.ts) one component per block.
+ *
+ * Adding a new block? See docs/runbook.md → "Add a block":
+ *   1. Add the layout to wp-mu-plugins/tnm-fields.php (upload it FIRST)
+ *   2. Add its fragment to QUERY_PAGE_BY_URI (src/lib/wp/queries.ts)
+ *   3. Add its type to src/lib/types.ts and its mapper to src/lib/data.ts
+ *   4. Add a component in src/components/blocks/ and a case below
+ */
+import HeroCompass from './blocks/HeroCompass.astro';
+import Prose from './blocks/Prose.astro';
+import ProcessSteps from './blocks/ProcessSteps.astro';
+import Team from './blocks/Team.astro';
+import Statement from './blocks/Statement.astro';
+import Perspectives from './blocks/Perspectives.astro';
+import Contact from './blocks/Contact.astro';
+import RichText from './blocks/RichText.astro';
+import CtaBand from './blocks/CtaBand.astro';
+import { getPerspectives } from '../lib/data';
+import type { Block, SiteSettings } from '../lib/types';
+
+interface Props { blocks: Block[]; site: SiteSettings; isHome: boolean; fromFallback?: boolean }
+const { blocks, site, isHome, fromFallback = false } = Astro.props;
+
+// Only fetch the Perspectives list when a page actually shows it.
+const perspectives = blocks.some((b) => b.type === 'perspectives') ? await getPerspectives(fromFallback) : [];
+---
+{blocks.map((block) => {
+  switch (block.type) {
+    case 'heroCompass':  return <HeroCompass block={block} isHome={isHome} />;
+    case 'prose':        return <Prose block={block} />;
+    case 'processSteps': return <ProcessSteps block={block} />;
+    case 'team':         return <Team block={block} />;
+    case 'statement':    return <Statement block={block} />;
+    case 'perspectives': return <Perspectives block={block} items={perspectives} />;
+    case 'contact':      return <Contact block={block} email={site.email} />;
+    case 'richText':     return <RichText block={block} />;
+    case 'ctaBand':      return <CtaBand block={block} isHome={isHome} />;
+    default:             return null;
+  }
+})}

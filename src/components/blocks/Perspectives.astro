@@ -1,0 +1,23 @@
+---
+import type { PerspectivesBlock, Perspective } from '../../lib/types';
+interface Props { block: PerspectivesBlock; items: Perspective[] }
+const { block, items } = Astro.props;
+const shown = block.limit > 0 ? items.slice(0, block.limit) : items;
+---
+<section class="section" id={block.anchorId || undefined}>
+  <div class="wrap">
+    <div class="split">
+      <h2>{block.heading}</h2>
+      <ul class="essays">
+        {shown.map((e) => (
+          <li class="essay">
+            <h3><a href={e.url} target="_blank" rel="noopener">{e.title}</a></h3>
+            {(e.source || e.secondaryUrl) && (
+              <p class="src">{e.source}{e.secondaryUrl && <>{e.source && ' · '}<a href={e.secondaryUrl} target="_blank" rel="noopener">{e.secondaryLabel || e.secondaryUrl}</a></>}</p>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

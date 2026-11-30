@@ -1,0 +1,225 @@
+{
+  "site": {
+    "brandName": "Two Norths Meridian™",
+    "brandSub": "Ottino Löffler Partners",
+    "nav": [
+      {
+        "label": "What we do",
+        "href": "#what-we-do",
+        "isButton": false
+      },
+      {
+        "label": "How we work",
+        "href": "#how-we-work",
+        "isButton": false
+      },
+      {
+        "label": "Who we are",
+        "href": "#who-we-are",
+        "isButton": false
+      },
+      {
+        "label": "Perspectives",
+        "href": "#perspectives",
+        "isButton": false
+      },
+      {
+        "label": "Contact",
+        "href": "#contact",
+        "isButton": true
+      }
+    ],
+    "email": "hello@twonorthsmeridian.com",
+    "footerText": "Two Norths Meridian™ | Ottino Löffler Partners",
+    "metaTitle": "Two Norths Meridian™ | Ottino Löffler Partners",
+    "metaDescription": "",
+    "ogImage": null
+  },
+  "home": {
+    "title": "Home",
+    "uri": "/",
+    "metaDescription": "",
+    "blocks": [
+      {
+        "type": "heroCompass",
+        "title": "Two Norths",
+        "subtitle": "Meridian™",
+        "taglineLines": [
+          "Compass and map.",
+          "Knowing which to use."
+        ],
+        "question": "When should leaders and institutions plan,\nand when should they steer?",
+        "nameLines": [
+          "Two norths: the one on the map, and the one on the compass.",
+          "When the landmark indicators disappear, the compass remains."
+        ],
+        "cta": {
+          "label": "Start a conversation",
+          "href": "#contact"
+        }
+      },
+      {
+        "type": "prose",
+        "anchorId": "what-we-do",
+        "heading": "What we do",
+        "lead": "We advise leaders of complex institutions on strategy, innovation, resilience, and renewal when the forces of change redraw the map beneath their feet.",
+        "belief": "We believe every leader—and every institution—needs both a map and a compass.",
+        "body": "<p>A map works in stable, well-understood terrain, where the path can be planned and execution is what matters. A compass works when the terrain is changing, the questions are ill-defined, and direction must come from purpose and values rather than a plan. The mistake is not choosing one over the other. It is using the wrong one: a map in uncharted territory, or a compass where a precise plan would serve better.</p><p>A map depends on landmarks. In fog at sea, in a blizzard, in a forest with no horizon, in a desert where the dunes erase the trail, the markers disappear and you can no longer tell where you are on the map. The map becomes useless. The compass does not. It needs no landmarks, only a destination and the discipline to hold a steady heading. Leadership in uncharted terrain works the same way: when the familiar markers vanish, direction has to come from purpose and values.</p><p>We help leaders tell the two situations apart and build the capacity to work in both.</p>",
+        "frameworkHeading": "Rooted in generations of scholarship, institutional knowledge, and practical experience navigating complexity.",
+        "strengths": [
+          {
+            "title": "The Science of Complexity",
+            "body": "Explains how systems organize, adapt, and surprise us."
+          },
+          {
+            "title": "The Practice of Building Institutions and Teams",
+            "body": "Turns ideas into programs, ventures, and institutions that last."
+          },
+          {
+            "title": "Historical and Political Foundations for Rigorous Strategy",
+            "body": "Grounding strategy amid shifting historical and political dynamics."
+          }
+        ]
+      },
+      {
+        "type": "processSteps",
+        "anchorId": "how-we-work",
+        "heading": "How we work",
+        "lead": "Every engagement is tailored, discreet, and built on conversation.",
+        "intro": "We work directly with senior leaders and their teams to:",
+        "steps": [
+          {
+            "title": "Diagnose",
+            "body": "Determine which challenges call for a map, which call for a compass, and which need both."
+          },
+          {
+            "title": "Orient",
+            "body": "Distinguish what is changing from what must endure, and create the conditions for emergence by connecting art, technology, and science, an approach we call working at the Nexus."
+          },
+          {
+            "title": "Learn",
+            "body": "Translate complex information and evidence into insight, and build the monitoring, evaluation, and knowledge systems that show what is working."
+          }
+        ]
+      },
+      {
+        "type": "team",
+        "anchorId": "who-we-are",
+        "heading": "Who we are",
+        "partners": [
+          {
+            "portrait": {
+              "src": "/julio-m-ottino.jpg",
+              "alt": "",
+              "width": 320,
+              "height": 320
+            },
+            "name": "Julio M. Ottino",
+            "role": "Founding Partner",
+            "focus": "Complexity, Systems Thinking & Institutional Transformation",
+            "bio": "<p>Julio M. Ottino is a scientist, engineer, artist, educator, and institutional leader whose work bridges complexity science, strategic thinking, and organizational transformation. His career centers on how complex systems behave, how new ideas emerge, and how institutions can adapt and thrive amid change.</p><p>A pioneer in chaos and complexity science, Julio connects ideas across disciplines and turns abstract concepts into practical frameworks for leadership and institutional change, pairing scientific rigor with an appreciation for the human, organizational, and historical dimensions of complex challenges.</p><p>He founded the Northwestern Institute on Complex Systems (NICO), then served 18 years as Dean of Northwestern’s McCormick School of Engineering, transforming its approach to education, research, and innovation and fostering interdisciplinary initiatives in design, entrepreneurship, sustainability, and artificial intelligence.</p><p>Julio has advised Unilever, Dow, and AkzoNobel, and spoken at Accenture, Boeing, Google, and 3M. A Guggenheim Fellow, he is a member of the National Academy of Engineering, the National Academy of Sciences, and the American Academy of Arts and Sciences.</p><p>At Two Norths Meridian, Julio helps leaders tell when established knowledge offers a reliable map and when uncertainty demands a compass grounded in purpose, principles, and judgment.</p>"
+          },
+          {
+            "portrait": {
+              "src": "/jules-ottino-loffler.jpg",
+              "alt": "",
+              "width": 320,
+              "height": 320
+            },
+            "name": "Jules Ottino-Löffler",
+            "role": "Founding Partner, Research & Evaluation",
+            "focus": "History, Political Insight & Evidence-Based Strategy",
+            "bio": "<p>Jules Ottino-Löffler helps leaders test their assumptions against evidence. He combines historical perspective, political insight, and analytical rigor to show what is working, what is changing, and how complex information translates into actionable strategy.</p><p>He brings extensive experience in qualitative and quantitative research, data analysis, monitoring and evaluation, and knowledge management across the United Nations, academia, and international development organizations.</p><p>His work spans governance, human rights, political risk, and institutional capacity-building. He has contributed to UN research and reporting, assessed institutional resilience and governance, evaluated international capacity-building programs, and managed large-scale research and information systems. His research also includes computational modeling of complex systems.</p><p>He is particularly interested in how historical developments shape contemporary institutions, and how understanding their evolution illuminates their current functioning and future trajectories.</p><p>He holds a Master of Arts in Law and Diplomacy from The Fletcher School at Tufts University and a Master of Arts in International Relations from Syracuse University’s Maxwell School.</p>"
+          }
+        ],
+        "advisors": [
+          {
+            "name": "Alicia Löffler",
+            "role": "Co-Founder and Advisor",
+            "bio": "<p>Alicia Löffler is a scientist, entrepreneur, and institutional leader whose career has focused on building organizations and innovation ecosystems that translate ambitious ideas into lasting impact. As Northwestern University’s Associate Provost for Innovation and Entrepreneurship, she founded and led the Innovation and New Ventures Office (INVO), establishing venture funds, incubators, accelerators, and strategic partnerships that helped launch more than 90 startups and generated approximately $1.8 billion in net income since 2010.</p><p>Throughout her career, she has founded and led university centers and initiatives advancing translational research, technology commercialization, and entrepreneurship. In 2024, she co-founded the Northwestern Innovation Institute at the Kellogg School of Management, which examines how innovation emerges and develops predictive approaches to accelerate scientific and technological breakthroughs.</p><p>She is also Co-Founder and CEO of ENCUE, a biotechnology company developing therapeutics for neurological disorders, and has held leadership and advisory positions across the biotechnology, investment, and innovation sectors.</p><p>Her work brings together scientific rigor, entrepreneurial vision, and institutional leadership, with a particular focus on building the structures, partnerships, and strategies that move discoveries from the laboratory into meaningful real-world impact.</p>"
+          },
+          {
+            "name": "Bertrand Ottino-Löffler",
+            "role": "Co-Founder and Advisor",
+            "bio": "<p>Bertrand Ottino-Löffler is a mathematician, physicist, and educator whose research explores how complex systems evolve, how order emerges and breaks down, and how seemingly unpredictable behavior arises from underlying mathematical principles. His work bridges theoretical physics, pure and applied mathematics, and computational modeling, with expertise in dynamical systems, stochastic processes, network theory, and statistical mechanics.</p><p>He earned his Ph.D. in Applied Mathematics at Cornell University under Steven Strogatz, conducted postdoctoral research at MIT, and served as an independent fellow at Rockefeller University. His research spans synchronization, evolutionary dynamics, population growth, and biological systems, with publications in <em>Nature</em>, <em>Physical Review Letters</em>, and <em>eLife</em>.</p><p>A passionate educator, he brings complex mathematical and scientific concepts to life. At Two Norths Meridian, he combines theoretical rigor, computational modeling, and a talent for making complexity understandable, helping leaders challenge assumptions, recognize emerging patterns, and navigate uncertainty.</p>"
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "anchorId": "why-us",
+        "heading": "Why us",
+        "lead": "Few advisors combine a deep understanding of how complex systems behave with firsthand experience building the structures that turn ideas into impact, and the evidence discipline to know whether they are working.",
+        "paragraphs": [
+          {
+            "text": "No one can provide certainty in uncertain times. But we provide the frameworks and intellectual tools to make sound decisions when the path is unclear; knowing when to trust maps and when to trust the compass.",
+            "highlight": true
+          },
+          {
+            "text": "Our approach combines rigorous multidimensional analyses, strategic judgment, historical perspective, and practical implementation.",
+            "highlight": false
+          }
+        ]
+      },
+      {
+        "type": "perspectives",
+        "anchorId": "perspectives",
+        "heading": "Perspectives",
+        "limit": 0
+      },
+      {
+        "type": "contact",
+        "anchorId": "contact",
+        "heading": "Contact",
+        "lead": "If you are deciding whether to plan or to steer, we would be glad to talk.",
+        "nameLabel": "Name",
+        "emailLabel": "Email",
+        "messageLabel": "What are you working on?",
+        "buttonLabel": "Send inquiry",
+        "emailLine": "Or write to us directly:"
+      }
+    ]
+  },
+  "perspectives": [
+    {
+      "title": "The Recipe for Innovation? An Alliance Between Art and Science.",
+      "url": "https://insight.kellogg.northwestern.edu/article/recipe-for-innovation-alliance-art-science",
+      "source": "Kellogg Insight, March 1, 2026",
+      "secondaryLabel": "",
+      "secondaryUrl": "",
+      "author": "julio"
+    },
+    {
+      "title": "When the Fog Rolls In, Do Leaders Need a Map or a Compass?",
+      "url": "https://www.juliomarioottino.com/when-the-fog-rolls-in-do-leaders-need-a-map-or-a-compass/",
+      "source": "Kellogg Insight, June 1, 2026",
+      "secondaryLabel": "",
+      "secondaryUrl": "",
+      "author": "julio"
+    },
+    {
+      "title": "The Top 10 Lessons in Creativity and Leadership from The Nexus Book",
+      "url": "https://www.juliomarioottino.com/the-top-10-lessons-in-creativity-and-leadership-from-the-nexus-book/",
+      "source": "juliomarioottino.com",
+      "secondaryLabel": "",
+      "secondaryUrl": "",
+      "author": "julio"
+    },
+    {
+      "title": "The Hidden Cost of AI: When Teams Agree Too Fast",
+      "url": "https://www.fastcompany.com/91543514/the-hidden-cost-of-ai-organizations-that-agree-too-fast",
+      "source": "Fast Company, May 21, 2026",
+      "secondaryLabel": "Also on juliomarioottino.com",
+      "secondaryUrl": "https://www.juliomarioottino.com/when-teams-agree-too-fast/",
+      "author": "julio"
+    },
+    {
+      "title": "The Expansive Meaning of Creating Jet Engines More Rapidly",
+      "url": "https://www.realclearmarkets.com/articles/2026/06/30/the_expansive_meaning_of_creating_jet_engines_more_rapidly_1191399.html",
+      "source": "RealClear Markets, June 30, 2026",
+      "secondaryLabel": "",
+      "secondaryUrl": "",
+      "author": "julio"
+    }
+  ]
+}
