@@ -187,6 +187,9 @@ document.querySelectorAll<HTMLFormElement>('form.contact-form').forEach((form) =
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) throw new Error(data.error || String(res.status));
       form.reset();
+      // GA4 key event for a successful inquiry (no-op where GA isn't loaded).
+      const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+      w.gtag?.('event', 'generate_lead', { form_id: form.id || 'inquiry', page_path: location.pathname });
       say('Thank you. Your note is on its way, and we’ll be in touch soon.');
     } catch {
       say(email ? `Sorry, that didn’t go through. Please email us at ${email}.` : 'Sorry, that didn’t go through. Please try again.');

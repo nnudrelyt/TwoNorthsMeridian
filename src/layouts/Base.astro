@@ -13,6 +13,12 @@ interface Props {
 const { site, title, description, isHome = false } = Astro.props;
 const metaDescription = description || site.metaDescription;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString();
+
+// Google Analytics 4 (same as the Plumbing Dept site): only injected when
+// PUBLIC_GA_MEASUREMENT_ID is set, which is on Vercel Production only, so local
+// dev and preview builds never pollute the live data.
+const GA_RAW = import.meta.env.PUBLIC_GA_MEASUREMENT_ID ?? '';
+const GA_ID = /^G-[A-Z0-9]{4,20}$/.test(GA_RAW) ? GA_RAW : '';
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -33,6 +39,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString(
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
+{GA_ID && (
+  <Fragment set:html={`<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '${GA_ID}');
+</script>`} />
+)}
 </head>
 <body>
 
