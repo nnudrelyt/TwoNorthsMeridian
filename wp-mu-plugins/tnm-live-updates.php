@@ -75,6 +75,13 @@ add_action('transition_post_status', function ($new, $old, $post) {
   tnm_content_changed($post, true);
 }, 10, 3);
 
+// Deleted outright (skipping the Trash, e.g. "Delete Permanently" or WP-CLI) while still live.
+add_action('before_delete_post', function ($post_id, $post) {
+  if ( ! $post || $post->post_status !== 'publish' ) return;
+  if ( ! in_array($post->post_type, TNM_DEPLOY_POST_TYPES, true) ) return;
+  tnm_content_changed($post, true);
+}, 10, 2);
+
 function tnm_content_changed(WP_Post $post, bool $sitewide = false): void {
   if ( ! empty($GLOBALS['tnm_suppress_refresh']) ) return; // bulk seeding: one refresh at the end instead
   $reason = $post->post_type . ':' . $post->ID;

@@ -20,7 +20,7 @@
 2. Env vars (Production **and** Preview): `WP_GRAPHQL_URL`, `WP_PROXY_SECRET`, `ISR_BYPASS_TOKEN` (`openssl rand -hex 32`), `SITE_URL`.
 3. Redeploy (env changes don't redeploy on their own).
 
-## 3. Cutover (static → WordPress)
+## 3. Cutover (static → WordPress) — DONE Dec 1 2026 (main 8ea27a3; rollback target two-norths-meridian-6tm0yyk2p)
 
 1. Push branch `wordpress` → check the Vercel preview: home matches production, `/sitemap-0.xml` lists pages, `/no-such-page/` is a 404, form test lands under Contact in wp-admin and in the inboxes.
 2. Safety-copy test on the preview: `curl -sI -H 'x-test-wp-fail: 1' <preview-url>/` → `x-served-from: snapshot` (only works after a normal load has saved a copy).
