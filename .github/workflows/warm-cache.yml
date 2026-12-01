@@ -1,24 +1,41 @@
 # After every production deploy, load each page once so the (empty) page
 # cache is filled while WordPress is healthy, instead of making the first
 # visitor to each page wait for a render. Each successful render also
-# refreshes that page's safety copy (see src/middleware.ts, docs/isr.md).
+# refreshes that page's safety copy (see src/middleware.ts).
 # Sequential with a pause so the CMS server isn't flooded.
+#
+# Triggered by pushes to main (= production). GitHub gets no deployment
+# events from Vercel for this repo, so instead it waits until robots.txt
+# carries this commit's build stamp, i.e. the new deployment is live.
 name: Warm page cache after deploy
 
-on: deployment_status
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: warm-cache
+  cancel-in-progress: true
 
 jobs:
   warm:
-    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
     runs-on: ubuntu-latest
     env:
       # Set the repository variable SITE_URL when the domain moves to twonorthsmeridian.com.
       SITE_URL: ${{ vars.SITE_URL || 'https://two-norths-meridian.vercel.app' }}
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
+      - name: Wait for this commit to be live
+        if: github.event_name == 'push'
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS "$SITE_URL/robots.txt?ts=$(date +%s)" | grep -q "build: $GITHUB_SHA"; then echo "Live after ~$((i*10))s"; exit 0; fi
+            sleep 10
+          done
+          echo "::warning::Commit $GITHUB_SHA not live after 10 minutes (build failed or still running); warming anyway."
       - name: Load every page in the sitemap
         run: |
-          sleep 20  # let the new deployment take over the domain
           urls=$(curl -fsS "$SITE_URL/sitemap-0.xml" | grep -oE '<loc>[^<]+' | sed 's/<loc>//')
           total=0; fallback=0; failed=0
           for u in $urls; do
