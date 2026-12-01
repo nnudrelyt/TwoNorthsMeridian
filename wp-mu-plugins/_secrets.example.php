@@ -19,7 +19,7 @@ if ( ! defined('TNM_CONTACT_SHARED_SECRET') ) define('TNM_CONTACT_SHARED_SECRET'
 if ( ! defined('TNM_NOTIFY_EMAIL') ) define('TNM_NOTIFY_EMAIL', 'julio@REPLACE, jules@REPLACE');
 
 // The public site. Change when the domain moves to twonorthsmeridian.com.
-if ( ! defined('TNM_SITE_URL') ) define('TNM_SITE_URL', 'https://two-norths-meridian.vercel.app');
+if ( ! defined('TNM_SITE_URL') ) define('TNM_SITE_URL', 'https://twonorthsmeridian.com');
 
 // Fallback mode only (when per-page refresh is off): Vercel → Settings → Git → Deploy Hooks.
 // if ( ! defined('TNM_VERCEL_DEPLOY_HOOK') ) define('TNM_VERCEL_DEPLOY_HOOK', 'https://api.vercel.com/v1/integrations/deploy/…');

@@ -46,7 +46,7 @@ Upload the changed file over SFTP. Keep the repo copy identical to the server.
 6. If it should fade in on scroll, add its selector to the list in `src/scripts/site.ts`.
 7. `npm run build`, then push.
 
-## Move to twonorthsmeridian.com
+## Move to twonorthsmeridian.com — DONE Dec 1 2026 (A @ 216.150.1.1, www CNAME → Vercel project target, www 308 → apex)
 
 1. Vercel → Domains: add `twonorthsmeridian.com` + `www`; Tyler adds the DNS records.
 2. Vercel env `SITE_URL` → `https://twonorthsmeridian.com`, redeploy.

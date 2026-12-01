@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 
 export const GET: APIRoute = ({ site }) => {
-  const base = (site ?? new URL('https://two-norths-meridian.vercel.app')).toString().replace(/\/$/, '');
+  const base = (site ?? new URL('https://twonorthsmeridian.com')).toString().replace(/\/$/, '');
   // Build stamp: lets the cache-warm action (.github/workflows/warm-cache.yml)
   // tell when a new deployment has taken over the domain.
   const build = process.env.VERCEL_GIT_COMMIT_SHA || 'local';

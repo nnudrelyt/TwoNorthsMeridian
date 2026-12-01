@@ -25,7 +25,7 @@
  * Secrets (in _secrets.php or a separate gitignored mu-plugin):
  *   - TNM_REVALIDATE_TOKEN   — same value as ISR_BYPASS_TOKEN on Vercel.
  *   - TNM_VERCEL_DEPLOY_HOOK — Vercel project → Settings → Git → Deploy Hooks.
- * Optional: TNM_SITE_URL (default https://two-norths-meridian.vercel.app).
+ * Optional: TNM_SITE_URL (default https://twonorthsmeridian.com).
  * Ported from the Plumbing Dept site's plumbing-vercel-deploy-hook.php.
  */
 defined('ABSPATH') || exit;

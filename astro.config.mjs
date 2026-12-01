@@ -8,7 +8,7 @@ import vercel from '@astrojs/vercel';
 export default defineConfig({
   // Canonical site URL (sitemap, og:url). Switch SITE_URL in Vercel when the
   // production domain moves to twonorthsmeridian.com.
-  site: process.env.SITE_URL || 'https://two-norths-meridian.vercel.app',
+  site: process.env.SITE_URL || 'https://twonorthsmeridian.com',
   output: 'static',
   trailingSlash: 'ignore',
   build: {

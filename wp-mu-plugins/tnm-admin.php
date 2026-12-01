@@ -11,7 +11,7 @@
 defined('ABSPATH') || exit;
 
 function tnm_site_url(): string {
-  return rtrim(defined('TNM_SITE_URL') ? TNM_SITE_URL : 'https://two-norths-meridian.vercel.app', '/');
+  return rtrim(defined('TNM_SITE_URL') ? TNM_SITE_URL : 'https://twonorthsmeridian.com', '/');
 }
 
 // ─── unused menus ──────────────────────────────────────────────────────────
