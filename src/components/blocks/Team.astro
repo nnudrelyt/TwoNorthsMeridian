@@ -1,5 +1,6 @@
 ---
 import type { TeamBlock } from '../../lib/types';
+import { mediaSrc } from '../../lib/media';
 interface Props { block: TeamBlock }
 const { block } = Astro.props;
 
@@ -17,7 +18,7 @@ const bioHtml = (html: string) => html.replace(/<p(\s[^>]*)?>/g, (_m, attrs = ''
             {block.partners.map((p) => (
               <article class="person">
                 <div class="person-head">
-                  {p.portrait && <div class="portrait"><img src={p.portrait.src} alt="" width={p.portrait.width ?? 320} height={p.portrait.height ?? 320} loading="lazy" decoding="async"></div>}
+                  {p.portrait && <div class="portrait"><img src={mediaSrc(p.portrait.src, p.portrait.width)} alt="" width={p.portrait.width ?? 320} height={p.portrait.height ?? 320} loading="lazy" decoding="async"></div>}
                   <div>
                     <h3>{p.name}</h3>
                     {p.role && <p class="role">{p.role}</p>}

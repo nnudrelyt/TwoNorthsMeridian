@@ -25,6 +25,14 @@ export default defineConfig({
       exclude: ['/api/contact'],
     },
     maxDuration: 60,
+    // CMS photos go through /_vercel/image (see src/lib/media.ts): the CMS
+    // host's firewall blocks some visitors, so they must not hotlink it.
+    imagesConfig: {
+      sizes: [320, 640, 960, 1280, 1920],
+      domains: ['cms.twonorthsmeridian.com'],
+      formats: ['image/avif', 'image/webp'],
+      minimumCacheTTL: 60 * 60 * 24 * 30,
+    },
   }),
   server: {
     port: 4321,
