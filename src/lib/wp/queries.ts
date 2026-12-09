@@ -20,6 +20,7 @@ export const QUERY_SITE_SETTINGS = /* GraphQL */ `
         brandSub
         nav { label href isButton }
         email
+        linkedin
         footerText
         metaTitle
         metaDescription

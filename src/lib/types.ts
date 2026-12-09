@@ -146,6 +146,8 @@ export interface SiteSettings {
   brandSub: string;
   nav: NavItem[];
   email: string;
+  /** LinkedIn company page URL; empty hides the footer link. */
+  linkedin: string;
   footerText: string;
   metaTitle: string;
   metaDescription: string;

@@ -227,6 +227,7 @@ export async function getSiteSettings(): Promise<SiteSettings> {
       brandSub: str(f.brandSub),
       nav: rows<Raw>(f.nav).map((n) => ({ label: str(n.label), href: str(n.href), isButton: Boolean(n.isButton) })).filter((n) => n.label && n.href),
       email: str(f.email),
+      linkedin: str(f.linkedin),
       footerText: str(f.footerText),
       metaTitle: str(f.metaTitle) || FALLBACK_SITE.metaTitle,
       metaDescription: str(f.metaDescription),

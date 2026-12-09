@@ -425,6 +425,9 @@
   .site-footer { background: var(--deeper); color: var(--deep-muted); padding-block: 1.75rem; font-size: .93rem; }
   .site-footer .wrap { display: flex; align-items: center; gap: .75rem; }
   .site-footer svg { width: 1.72rem; height: 1.72rem; color: #C7B2F6; }
+  .site-footer .footer-social { margin-left: auto; display: inline-flex; align-items: center; gap: .5rem; color: var(--deep-muted); text-decoration: none; }
+  .site-footer .footer-social svg { width: 1.15rem; height: 1.15rem; color: currentColor; }
+  .site-footer .footer-social:hover, .site-footer .footer-social:focus-visible { color: var(--deep-accent); }
 
   /* ---------- wide screens (1600px+): use the extra width ---------- */
   @media (min-width: 1600px) {

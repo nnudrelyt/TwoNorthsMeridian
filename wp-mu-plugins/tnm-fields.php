@@ -90,6 +90,7 @@ add_action('acf/init', function () {
       ]),
       $f('site_tab_contact', '', 'Contact', 'tab'),
       $f('site_email', 'email', 'Public email address', 'email', [ 'instructions' => 'Shown under the contact form. (Form notifications go to the addresses set on the server.)' ]),
+      $f('site_linkedin', 'linkedin', 'LinkedIn page', 'url', [ 'instructions' => 'Full company page address. Shown as a LinkedIn link in the footer; leave empty to hide it.' ]),
       $f('site_tab_seo', '', 'Search & sharing', 'tab'),
       $f('site_meta_title', 'metaTitle', 'Home page title (browser tab and search results)'),
       $f('site_meta_desc', 'metaDescription', 'Default description (search results)', 'textarea', [ 'rows' => 2, 'maxlength' => 300 ]),
