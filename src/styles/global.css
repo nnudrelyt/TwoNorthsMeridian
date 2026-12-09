@@ -128,13 +128,14 @@
   .brand-name sup, .tm { font-size: .5em; font-weight: 400; vertical-align: super; line-height: 0; margin-left: .06em; }
   .brand-sub { display: block; font-size: .78rem; color: var(--muted); letter-spacing: .04em; margin-top: .2rem; line-height: 1.1; }
   .nav { display: flex; gap: 1.75rem; font-size: .95rem; }
-  .nav a { text-decoration: none; color: var(--muted); padding-block: .25rem; border-bottom: 1.5px solid transparent; }
+  .nav a { text-decoration: none; color: var(--muted); padding-block: .25rem; border-bottom: 1.5px solid transparent; white-space: nowrap; }
   .nav a:hover { color: var(--ink); border-bottom-color: var(--ember); }
   /* Contact: hollow orange outline + orange text, springy arrow; fills orange on hover like the hero CTA */
   .nav { align-items: center; }
   .nav a.nav-contact { margin-top: 0; padding: calc(.55rem - 1.5px) calc(1.15rem - 1.5px); font-size: .92rem; font-weight: 600; line-height: 1.2; background: transparent; color: var(--btn-outline); border: 1.5px solid var(--btn-outline); transition: transform .45s cubic-bezier(.34,1.56,.64,1), background-color .2s ease, color .2s ease; }
   .nav a.nav-contact:hover, .nav a.nav-contact:focus-visible { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-ink); filter: none; }
-  @media (max-width: 860px) {
+  /* Full nav only from 1024px: brand + tagline + 4 links + Contact need ~940px, so keep headroom for tagline edits. */
+  @media (max-width: 1023px) {
     .nav a:not(.nav-contact) { display: none; }
     .nav-contact { color: var(--purple-text); font-weight: 600; }
   }
