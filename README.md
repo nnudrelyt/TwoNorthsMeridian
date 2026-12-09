@@ -1,6 +1,6 @@
 # Two Norths Meridian
 
-Website for Two Norths Meridian™ | Ottino Löffler Partners.
+Website for Two Norths Meridian™ | Broad Perspectives. Deeper Insights.
 
 - **Front end:** Astro 5 on Vercel (project `two-norths-meridian`, team the-main-sequence). Push to `main` = production.
 - **Content:** headless WordPress with ACF Pro + WPGraphQL at `cms.twonorthsmeridian.com` (Cloudways). Pages are built from ACF blocks in wp-admin.
